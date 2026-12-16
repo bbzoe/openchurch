@@ -25,6 +25,9 @@ export function AdminShell({
           <Link href="/organizations" className="rounded-xl px-3 py-2 text-sm font-medium text-body hover:bg-white">
             Organizations
           </Link>
+          <Link href="/platform" className="rounded-xl px-3 py-2 text-sm font-medium text-body hover:bg-white">
+            Platform
+          </Link>
         </nav>
         <form action={signOut} className="mt-auto">
           <Button variant="ghost" className="h-9 w-full justify-start px-2 text-body">

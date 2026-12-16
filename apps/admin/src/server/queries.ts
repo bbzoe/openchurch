@@ -1,9 +1,13 @@
 import { asc, count, eq } from "drizzle-orm";
-import { db, membership, organization, platformAdmin, user } from "@openchurch/db";
+import { db, getPlatformSettings, membership, organization, platformAdmin, user } from "@openchurch/db";
 
 export async function isPlatformAdmin(userId: string) {
   const rows = await db.select().from(platformAdmin).where(eq(platformAdmin.userId, userId)).limit(1);
   return Boolean(rows[0]);
+}
+
+export async function getPlatformSettingsRow() {
+  return getPlatformSettings();
 }
 
 export async function adminOverview() {

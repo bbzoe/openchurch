@@ -14,3 +14,4 @@ const client = postgres(url, {
 
 export const db = drizzle(client, { schema });
 export * from "./schema";
+export * from "./platform-settings";

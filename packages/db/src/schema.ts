@@ -107,6 +107,13 @@ export const platformAdmin = pgTable("platform_admin", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/** Singleton row id = default. Controls live WebSocket / SSE (Neon + long-lived connections). */
+export const platformSettings = pgTable("platform_settings", {
+  id: text("id").primaryKey(),
+  liveRealtimeEnabled: boolean("live_realtime_enabled").notNull().default(false),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const membership = pgTable(
   "membership",
   {

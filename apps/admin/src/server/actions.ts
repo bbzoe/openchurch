@@ -5,7 +5,15 @@ import { hashPassword } from "better-auth/crypto";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { account, churchRole, db, organization, person, user } from "@openchurch/db";
+import {
+  account,
+  churchRole,
+  db,
+  organization,
+  person,
+  setLiveRealtimeEnabled as persistLiveRealtime,
+  user,
+} from "@openchurch/db";
 import { auth } from "@/lib/auth";
 import { requireOperator } from "@/server/guard";
 
@@ -141,4 +149,10 @@ export async function deleteOrganization(organizationId: string) {
   await db.delete(organization).where(eq(organization.id, organizationId));
   revalidatePath("/organizations");
   redirect("/organizations");
+}
+
+export async function setLiveRealtimeEnabled(enabled: boolean) {
+  await requireOperator();
+  await persistLiveRealtime(enabled);
+  revalidatePath("/platform");
 }
